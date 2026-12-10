@@ -1,0 +1,20 @@
+name: Check appointment slots
+on:
+  schedule:
+    - cron: "17 6-20/2 * * *"   # every 2 hours, 06:17-20:17 UTC
+  workflow_dispatch:            # "Run workflow" button for manual checks
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r slot_checker/requirements.txt
+      - run: python slot_checker/check.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFY_EMPTY: "0"
