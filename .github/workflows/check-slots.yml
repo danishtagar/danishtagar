@@ -18,4 +18,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NOTIFY_EMPTY: "0"
-          MONTHS_TO_CHECK: "4"   # Dec..Mar
+          MONTHS_TO_CHECK: "7"   # this month + next 6 (stops early if the site shows no more months)
