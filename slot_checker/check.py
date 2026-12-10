@@ -121,7 +121,7 @@ def main():
         page_url, soup = get(nxt)
         found += slots(page_url, soup)
     if found:
-        tg_text("SLOTS FOUND:\n" + "\n".join(found) + f"\n\nBook now: {URL}")
+        tg_text("URGENT: SLOTS FOUND, open a link and book now:\n" + "\n".join(found) + f"\n\nBook now: {URL}")
         print("\n".join(found))
     else:
         print("No slots.")
