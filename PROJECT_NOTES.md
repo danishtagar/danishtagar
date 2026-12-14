@@ -16,8 +16,8 @@ Advanced Machine Learning, WS 2026/27, Cognitive Systems Lab, University of Brem
 | Downloaded subjects 1–10, runs 6/10/14 (74 MB, in `data/`, git-ignored) | ✅ |
 | Created `.gitignore` (excludes `data/`) | ✅ committed |
 | Built `eeg_motor_imagery.ipynb` (complete pipeline) | ✅ committed (not yet executed) |
-| Full notebook run on the cloud CPU (4 cores, no GPU) | ⏳ running |
-| Write the interpretation section from the real results | ⏳ after the run |
+| Full notebook run on the cloud CPU (4 cores, no GPU) | ✅ took ~1 h 55 min |
+| Interpretation written (notebook section 9, summary below) | ✅ |
 | Local setup on your own PC (RTX 3050, 4 GB) | ⏳ needs your computer connected, or run the steps in section 7 yourself |
 
 Branch: `claude/beautiful-cerf-pf1bay` in `danishtagar/danishtagar`.
@@ -129,7 +129,31 @@ If `cuda.is_available()` is False, update the NVIDIA driver or reinstall the CUD
 
 **Letting Claude do the setup:** in the Claude desktop app, go to *Settings → Claude Code → Remote Control* and add a folder, so the cloud session can connect. Or run `claude remote-control` in the project folder.
 
-## 8. Next steps
-1. Wait for the cloud run, or run it on the 3050.
-2. Fill in section 9 of the notebook (interpretation) from the real numbers: performance of both models, consistency across subjects and folds, and significance.
-3. Optional: try 4–40 Hz, left vs. right fist (runs 4/8/12), more subjects, nested CV.
+## 8. Results (10 subjects, 5-fold CV)
+| Subject | EEGNet | Shallow ConvNet |
+|---|---|---|
+| 1 | 0.867 | 0.778 |
+| 2 | 0.867 | 0.911 |
+| 3 | 0.511 | 0.489 |
+| 4 | 0.800 | 0.711 |
+| 5 | 0.400 | 0.467 |
+| 6 | 0.467 | 0.556 |
+| 7 | 0.889 | 0.711 |
+| 8 | 0.956 | 0.800 |
+| 9 | 0.511 | 0.511 |
+| 10 | 0.822 | 0.622 |
+| **Mean ± SD** | **0.709 ± 0.210** | **0.656 ± 0.150** |
+
+* **Tuned hyperparameters:**
+  * EEGNet: lr 1e-3, dropout 0.25
+  * Shallow ConvNet: lr 3e-4, dropout 0.5
+* **Above chance:** both models at group level (Wilcoxon vs 0.5: p = .019 EEGNet, p = .007 Shallow). Per subject (binomial test): 6/10 subjects (EEGNet) and 5/10 (Shallow).
+* **EEGNet vs. Shallow ConvNet:** +5.3 pp in favour of EEGNet, **not significant** (paired Wilcoxon, p = .19).
+* **Subjects:** S3, S5, S6 and S9 are at chance with both models ("BCI inefficiency"). The subject matters more than the model.
+* **Learning curves:** Shallow ConvNet overfits within ~10 epochs. EEGNet learns more slowly and reaches lower validation loss.
+* **Confusion matrices:** EEGNet is balanced (70 / 72 %). Shallow ConvNet is biased towards "fists" (feet only 58 % correct).
+* **Figures:** in `figures/`.
+
+## 9. Next steps
+1. Optional: re-run on the RTX 3050 with several seeds per fold.
+2. Optional: try 4–40 Hz, left vs. right fist (runs 4/8/12), more subjects, nested CV.
