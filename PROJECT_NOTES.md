@@ -55,7 +55,7 @@ Branch: `claude/beautiful-cerf-pf1bay` in `danishtagar/danishtagar`.
    * paired Wilcoxon test, EEGNet vs. Shallow ConvNet over subjects.
 
 ## 5. The two models
-### EEGNet (Lawhern et al., 2018), EEGNet-8,2, about 3–4 k parameters
+### EEGNet (Lawhern et al., 2018), EEGNet-8,2, about 2.9 k parameters
 EEGNet is a compact CNN for any EEG paradigm. It learns the steps of Filter-Bank CSP end to end:
 1. **Temporal conv:** 8 filters with kernel 80 (= sfreq/2). These act as learned band-pass filters (e.g. mu, beta). Then BatchNorm.
 2. **Depthwise spatial conv:** D = 2 filters over all 64 electrodes for each temporal filter, which gives 16 "virtual channels". Max-norm 1, BN, ELU, AvgPool 4, Dropout. Each spatial filter belongs to one frequency band, so its weights can be plotted as a scalp map.
@@ -77,7 +77,7 @@ Input/output shapes in this project: 64 × 640 → 8 × 64 × 640 → 16 × 1 ×
 | 3 | Shallow / compact | 2 conv blocks | 1 conv block | similar |
 | 4 | Spatial conv | depthwise (one per band) | full (mixes all bands) | different |
 | 5 | Nonlinearity / feature | ELU, generic features | square → mean → log = log band power | different |
-| 6 | Parameters | ~3–4 k | ~40–90 k | different |
+| 6 | Parameters | ~2.9 k | ~106 k | different |
 | 7 | Extra block | separable conv | none | different |
 | 8 | Regularization | BN, 2× dropout, max-norm | BN, 1× dropout | partly similar |
 | 9 | Pooling | strong (×32) | overlapping (75 / 15) | different |
